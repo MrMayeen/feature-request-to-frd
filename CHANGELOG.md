@@ -4,6 +4,12 @@ All notable changes to this skill are documented here.
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/);
 versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Fixed
+- Stray UTF-16 bytes appended to the end of `README.md`, which made Git treat the file as
+  binary and broke diffs and rendering.
+
 ## [1.0.0] - 2026-07-28
 
 Initial release.

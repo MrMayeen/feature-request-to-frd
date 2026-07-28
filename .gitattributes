@@ -1,0 +1,10 @@
+# Normalize text files to LF in the repository, whatever the editor writes locally.
+* text=auto eol=lf
+
+*.md   text eol=lf
+*.yml  text eol=lf
+LICENSE text eol=lf
+
+# Release artifacts are binary
+*.zip   binary
+*.skill binary
