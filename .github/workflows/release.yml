@@ -1,0 +1,73 @@
+name: Release skill
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Validate SKILL.md frontmatter
+        run: |
+          SKILL="skills/feature-request-to-frd/SKILL.md"
+          test -f "$SKILL" || { echo "SKILL.md not found"; exit 1; }
+          head -1 "$SKILL" | grep -q '^---$' || { echo "SKILL.md must start with YAML frontmatter"; exit 1; }
+          grep -q '^name: feature-request-to-frd$' "$SKILL" || { echo "Missing or mismatched name field"; exit 1; }
+          grep -q '^description: ' "$SKILL" || { echo "Missing description field"; exit 1; }
+          echo "Frontmatter OK"
+
+      - name: Check bundled files are present
+        run: |
+          set -e
+          for f in \
+            skills/feature-request-to-frd/assets/frd-template.md \
+            skills/feature-request-to-frd/assets/product-config-template.md \
+            skills/feature-request-to-frd/references/setup.md \
+            skills/feature-request-to-frd/references/sources.md \
+            skills/feature-request-to-frd/references/question-bank.md \
+            skills/feature-request-to-frd/references/writing-guide.md \
+            skills/feature-request-to-frd/references/quality-checklist.md
+          do
+            test -f "$f" || { echo "Missing $f"; exit 1; }
+          done
+          echo "All bundled files present"
+
+      - name: Check no filled product config is bundled
+        run: |
+          if [ -f skills/feature-request-to-frd/product-config.md ]; then
+            echo "A product-config.md is inside the skill folder — it would ship to every user. Remove it."
+            exit 1
+          fi
+          echo "No stray product config"
+
+      - name: Package
+        run: |
+          mkdir -p dist
+          cd skills
+          zip -r ../dist/feature-request-to-frd.zip feature-request-to-frd -x '*.DS_Store'
+          cp ../dist/feature-request-to-frd.zip ../dist/feature-request-to-frd.skill
+          cd ..
+          ls -lh dist
+
+      - name: Upload build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: feature-request-to-frd
+          path: dist/*
+
+      - name: Attach to release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            dist/feature-request-to-frd.skill
+            dist/feature-request-to-frd.zip
+          generate_release_notes: true

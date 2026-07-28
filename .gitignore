@@ -1,0 +1,26 @@
+# Build output
+dist/
+*.skill
+*.zip
+
+# Your filled-in product config — keep it out of a public repo unless it is
+# genuinely all public product info. Remove this line if you want it committed.
+product-config.md
+.claude/product-config.md
+
+# Generated FRDs — they quote customers and describe unshipped work
+FRD-*.md
+!examples/FRD-*.md
+!examples/product-config.example.md
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editors
+.vscode/
+.idea/
+*.swp
+
+# Local Claude config
+.claude/settings.local.json
