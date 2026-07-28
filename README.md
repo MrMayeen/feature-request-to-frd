@@ -48,7 +48,7 @@ Custom skills are private to your own account. Full details:
 ### Claude Code
 
 ```bash
-git clone https://github.com/MrMayeen/feature-request-to-frd.git
+git clone https://github.com/mrmayeen/feature-request-to-frd.git
 cp -r feature-request-to-frd/skills/feature-request-to-frd ~/.claude/skills/
 ```
 
